@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CALC_OS // UNIT-7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <!-- Scanline overlay -->
+  <div class="scanlines"></div>
+
+  <!-- Background grid -->
+  <div class="bg-grid"></div>
+
+  <!-- Floating particles -->
+  <div class="particles" id="particles"></div>
+
+  <div class="hud-corner top-left">CALC_OS v7.0</div>
+  <div class="hud-corner top-right">UNIT::ARITHMETIC</div>
+  <div class="hud-corner bottom-left">SYS::READY</div>
+  <div class="hud-corner bottom-right" id="clock"></div>
+
+  <main class="container">
+
+    <header class="title-block">
+      <div class="glitch-wrap">
+        <h1 class="glitch" data-text="CALC_OS">CALC_OS</h1>
+      </div>
+      <p class="subtitle">// ARITHMETIC OPERATIONS ENGINE //</p>
+      <div class="title-line"></div>
+    </header>
+
+    <!-- Input Section -->
+    <section class="input-panel">
+      <div class="input-group">
+        <label class="field-label">INPUT_A</label>
+        <div class="input-wrapper">
+          <span class="input-tag">[ X ]</span>
+          <input type="number" id="numA" placeholder="0.000" />
+          <div class="input-glow"></div>
+        </div>
+      </div>
+
+      <div class="divider-symbol">⊕</div>
+
+      <div class="input-group">
+        <label class="field-label">INPUT_B</label>
+        <div class="input-wrapper">
+          <span class="input-tag">[ Y ]</span>
+          <input type="number" id="numB" placeholder="0.000" />
+          <div class="input-glow"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Operations Grid -->
+    <section class="ops-section">
+      <div class="section-header">
+        <span class="section-line"></span>
+        <span class="section-label">:: BASIC OPERATIONS ::</span>
+        <span class="section-line"></span>
+      </div>
+
+      <div class="ops-grid basic-ops">
+        <button class="op-btn" data-op="add" onclick="calculate('add')">
+          <span class="btn-icon">＋</span>
+          <span class="btn-label">ADD</span>
+          <span class="btn-desc">X + Y</span>
+          <div class="btn-bg"></div>
+        </button>
+        <button class="op-btn" data-op="sub" onclick="calculate('sub')">
+          <span class="btn-icon">－</span>
+          <span class="btn-label">SUB</span>
+          <span class="btn-desc">X − Y</span>
+          <div class="btn-bg"></div>
+        </button>
+        <button class="op-btn" data-op="mul" onclick="calculate('mul')">
+          <span class="btn-icon">×</span>
+          <span class="btn-label">MUL</span>
+          <span class="btn-desc">X × Y</span>
+          <div class="btn-bg"></div>
+        </button>
+        <button class="op-btn" data-op="div" onclick="calculate('div')">
+          <span class="btn-icon">÷</span>
+          <span class="btn-label">DIV</span>
+          <span class="btn-desc">X ÷ Y</span>
+          <div class="btn-bg"></div>
+        </button>
+      </div>
+
+      <div class="section-header">
+        <span class="section-line"></span>
+        <span class="section-label">:: ADVANCED OPERATIONS ::</span>
+        <span class="section-line"></span>
+      </div>
+
+      <div class="ops-grid advanced-ops">
+        <button class="op-btn adv-btn" data-op="sqrt" onclick="calculate('sqrt')">
+          <span class="btn-icon">√</span>
+          <span class="btn-label">SQRT</span>
+          <span class="btn-desc">√X</span>
+          <div class="btn-bg"></div>
+        </button>
+        <button class="op-btn adv-btn" data-op="cbrt" onclick="calculate('cbrt')">
+          <span class="btn-icon">∛</span>
+          <span class="btn-label">CBRT</span>
+          <span class="btn-desc">∛X</span>
+          <div class="btn-bg"></div>
+        </button>
+        <button class="op-btn adv-btn" data-op="pow" onclick="calculate('pow')">
+          <span class="btn-icon">^</span>
+          <span class="btn-label">POWER</span>
+          <span class="btn-desc">X^Y</span>
+          <div class="btn-bg"></div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Result Panel -->
+    <section class="result-panel" id="resultPanel">
+      <div class="result-header">
+        <span class="res-label">OUTPUT</span>
+        <span class="res-status" id="resStatus">STANDBY</span>
+      </div>
+      <div class="result-screen">
+        <div class="res-op" id="resOp">—</div>
+        <div class="res-equation" id="resEquation">awaiting input...</div>
+        <div class="result-value" id="result">_</div>
+        <div class="result-bar"></div>
+      </div>
+      <div class="result-footer">
+        <span id="resNote" class="res-note"></span>
+        <button class="clear-btn" onclick="clearAll()">[ RESET ]</button>
+      </div>
+    </section>
+
+    <!-- History Log -->
+    <section class="history-panel">
+      <div class="section-header">
+        <span class="section-line"></span>
+        <span class="section-label">:: OPERATION LOG ::</span>
+        <span class="section-line"></span>
+      </div>
+      <div class="history-list" id="historyList">
+        <div class="history-empty">No operations logged yet.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/index.js"></script>
+</body>
+</html>
